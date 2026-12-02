@@ -19,6 +19,7 @@ A macOS menu-bar app that runs a sequence of steps from one global hotkey or a c
   - Run Apple Shortcut: runs `shortcuts run <name>`. The editor lists the shortcuts installed on the Mac.
   - Send Slack to Claude: sends the Slack channel or chat on screen to a new Claude Code session. See below.
   - Send Screenshot to Claude: takes a screenshot of the part of the screen you pick and pastes it into a new Claude Code session. See below.
+- A workflow can wait for a second shortcut ("Wait for a second shortcut" in the editor). It then runs 0.4 seconds after its shortcut is let go, unless another workflow's shortcut was pressed with it or in that time. With Work Email on Option-Command-E set to wait and Dubai Basketball Email on Option-Command-2, E alone types the first address and E then 2 (modifiers held) types only the second. Running from the menu never waits. The rule is in `Sources/FollowUpGate.swift`.
 - An editor window to add, rename and delete workflows, record their shortcuts, and add, reorder and remove steps.
 - A launch at login toggle, backed by `SMAppService`.
 - On first launch the app seeds a "Quit All Apps" workflow bound to Option-Command-K (importing the keep list from a previous QuitAll install if one exists), a "Connect VPN" workflow if NetBird is installed in `/Applications`, and a "Google Calendar" workflow that opens the calendar in Safari.

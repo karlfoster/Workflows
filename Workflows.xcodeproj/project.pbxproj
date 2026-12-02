@@ -16,11 +16,14 @@
 		3BADD62A3EBC9E34775E61CB /* ScreenshotToClaude.swift in Sources */ = {isa = PBXBuildFile; fileRef = E256BC81C950C69CB3738D33 /* ScreenshotToClaude.swift */; };
 		41CDAAC353DB5C91D0444798 /* SlackContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCAD687CD498F5C3D8608C9 /* SlackContext.swift */; };
 		46D83E24FF30AEAC1DCF89A1 /* SlackWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4B545BB1C982D4A4F2A675 /* SlackWindow.swift */; };
+		4B1B3CAABF383074B2FCE234 /* FollowUpGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37925F7D4DF158B0DDE062D /* FollowUpGateTests.swift */; };
 		522FF5EF6D625E2A15B01BBC /* ClaudeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E960E697B6D795E85D9E497 /* ClaudeAPI.swift */; };
 		56847830DE01633BD9662A42 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E2F5263E9616BDB30E633B /* Models.swift */; };
 		6AD034489802EAEC060FC935 /* SlackAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964B72670A0A4A4C836129F8 /* SlackAPI.swift */; };
 		7508BF867C4DE297DDE5EB57 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E5B4330BF777A98ED474C2 /* EditorView.swift */; };
+		8F6B5D05848145E42F71DA66 /* FollowUpGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E4EF8242E4819449ED31E8 /* FollowUpGate.swift */; };
 		94ECFE80280A8D6FCCD2330E /* SlackText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D32E2FBA7B191A4231033F2 /* SlackText.swift */; };
+		9672CCC26FC003B6CE90D181 /* FollowUpGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E4EF8242E4819449ED31E8 /* FollowUpGate.swift */; };
 		998988AE148E53533D113558 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2C141F0F1097B19659B7B146 /* Assets.xcassets */; };
 		B0222F8544C72A09F00A1B4C /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 59EC4B863DB294B3215ECCDE /* KeyboardShortcuts */; };
 		BFFF3F9573B5A4F9BF9E0C62 /* SlackContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCAD687CD498F5C3D8608C9 /* SlackContext.swift */; };
@@ -35,6 +38,7 @@
 		0CCAD687CD498F5C3D8608C9 /* SlackContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlackContext.swift; sourceTree = "<group>"; };
 		10E2F5263E9616BDB30E633B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		22CD6C23C1875F2AC31F124E /* SlackToClaude.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlackToClaude.swift; sourceTree = "<group>"; };
+		24E4EF8242E4819449ED31E8 /* FollowUpGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpGate.swift; sourceTree = "<group>"; };
 		2C141F0F1097B19659B7B146 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4E960E697B6D795E85D9E497 /* ClaudeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPI.swift; sourceTree = "<group>"; };
 		765C6DDBA9EE2E267D3BE698 /* SlackKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlackKeychain.swift; sourceTree = "<group>"; };
@@ -48,6 +52,7 @@
 		D032B5827431DFDB13B705B3 /* Workflows.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Workflows.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB7715C58958D1906331E886 /* SlackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlackTests.swift; sourceTree = "<group>"; };
 		E256BC81C950C69CB3738D33 /* ScreenshotToClaude.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotToClaude.swift; sourceTree = "<group>"; };
+		E37925F7D4DF158B0DDE062D /* FollowUpGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpGateTests.swift; sourceTree = "<group>"; };
 		F47FB440F761F54B50688585 /* WorkflowsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkflowsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA4783A062C6A34A867D786E /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -104,6 +109,7 @@
 				FA4783A062C6A34A867D786E /* App.swift */,
 				82E5B4330BF777A98ED474C2 /* EditorView.swift */,
 				A69F92E4031ABC1FF6D3B470 /* Engine.swift */,
+				24E4EF8242E4819449ED31E8 /* FollowUpGate.swift */,
 				9FA876AFF438B3B563D18F1D /* MenuView.swift */,
 				10E2F5263E9616BDB30E633B /* Models.swift */,
 				E256BC81C950C69CB3738D33 /* ScreenshotToClaude.swift */,
@@ -115,6 +121,7 @@
 		D0488E607DE89CEB07A2DBDC /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				E37925F7D4DF158B0DDE062D /* FollowUpGateTests.swift */,
 				DB7715C58958D1906331E886 /* SlackTests.swift */,
 			);
 			path = Tests;
@@ -226,6 +233,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2A6EACE5C819D5B8B74F2ED9 /* ClaudeAPI.swift in Sources */,
+				9672CCC26FC003B6CE90D181 /* FollowUpGate.swift in Sources */,
+				4B1B3CAABF383074B2FCE234 /* FollowUpGateTests.swift in Sources */,
 				6AD034489802EAEC060FC935 /* SlackAPI.swift in Sources */,
 				BFFF3F9573B5A4F9BF9E0C62 /* SlackContext.swift in Sources */,
 				CBD070515820CF1167B32A01 /* SlackTests.swift in Sources */,
@@ -242,6 +251,7 @@
 				522FF5EF6D625E2A15B01BBC /* ClaudeAPI.swift in Sources */,
 				7508BF867C4DE297DDE5EB57 /* EditorView.swift in Sources */,
 				2DD4586AF5BF395CB2B37261 /* Engine.swift in Sources */,
+				8F6B5D05848145E42F71DA66 /* FollowUpGate.swift in Sources */,
 				D6EE5980E9BCE3E4DBE6E992 /* MenuView.swift in Sources */,
 				56847830DE01633BD9662A42 /* Models.swift in Sources */,
 				3BADD62A3EBC9E34775E61CB /* ScreenshotToClaude.swift in Sources */,
@@ -403,7 +413,7 @@
 				CODE_SIGN_IDENTITY = "Developer ID Application";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = UPYX9DMV5Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -446,7 +456,7 @@
 				CODE_SIGN_IDENTITY = "Developer ID Application";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = UPYX9DMV5Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSUIElement = YES;

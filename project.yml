@@ -20,7 +20,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.karlfoster.Workflows
         MARKETING_VERSION: "1.2.0"
-        CURRENT_PROJECT_VERSION: "6"
+        CURRENT_PROJECT_VERSION: "7"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_STYLE: Manual
         # A real identity, not ad hoc ("-"), so every build is the same app to
@@ -42,6 +42,7 @@ targets:
     platform: macOS
     sources:
       - Tests
+      - Sources/FollowUpGate.swift
       - Sources/Slack/SlackText.swift
       - Sources/Slack/SlackAPI.swift
       - Sources/Slack/SlackWindow.swift

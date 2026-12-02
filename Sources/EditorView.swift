@@ -67,6 +67,15 @@ private struct WorkflowDetailView: View {
                     KeyboardShortcuts.Recorder("", name: Store.shortcutName(workflow.id))
                         .labelsHidden()
                 }
+                Toggle("Wait for a second shortcut", isOn: Binding(
+                    get: { workflow.waitsForSecondKey ?? false },
+                    set: { workflow.waitsForSecondKey = $0 ? true : nil }
+                ))
+                if workflow.waitsForSecondKey == true {
+                    Text("Runs 0.4 seconds after the shortcut, unless you press another workflow's shortcut in that time. Keep the modifiers held and press the second key: with this on Option-Command-E and another on Option-Command-2, E then 2 runs only the second.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             Section("Steps") {

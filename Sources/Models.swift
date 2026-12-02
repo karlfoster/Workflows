@@ -76,6 +76,10 @@ struct Workflow: Codable, Identifiable, Equatable {
     var id = UUID()
     var name = "New Workflow"
     var steps: [Step] = []
+    /// Shortcut only: hold back `FollowUpGate.window` and skip the run if another workflow's
+    /// shortcut is pressed meanwhile ("⌥⌘E, then 2"). Optional so workflows saved before it
+    /// existed still decode; a missing key would make the store drop them all for the seeds.
+    var waitsForSecondKey: Bool?
 }
 
 @MainActor
@@ -89,6 +93,7 @@ final class Store: ObservableObject {
 
     private static let key = "workflows"
     private var registeredHotkeys: Set<String> = []
+    private var gate = FollowUpGate()
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.key),
@@ -136,10 +141,31 @@ final class Store: ObservableObject {
             let name = Self.shortcutName(workflow.id)
             guard registeredHotkeys.insert(name.rawValue).inserted else { continue }
             let id = workflow.id
+            KeyboardShortcuts.onKeyDown(for: name) { [weak self] in
+                self?.gate.pressed(id)
+            }
             KeyboardShortcuts.onKeyUp(for: name) { [weak self] in
                 guard let self, let current = self.workflows.first(where: { $0.id == id }) else { return }
-                self.run(current)
+                self.runFromShortcut(current)
             }
+        }
+    }
+
+    /// A shortcut's run. A workflow that waits for a second key lets go of its run when another
+    /// workflow's shortcut was pressed with it or comes within the window (E, then 2).
+    private func runFromShortcut(_ workflow: Workflow) {
+        guard workflow.waitsForSecondKey == true else {
+            run(workflow)
+            return
+        }
+        let id = workflow.id
+        let cutoff = gate.cutoff(for: id)
+        if gate.followUp(after: cutoff, besides: id) { return }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(FollowUpGate.window))
+            guard let self, !self.gate.followUp(after: cutoff, besides: id),
+                  let current = self.workflows.first(where: { $0.id == id }) else { return }
+            self.run(current)
         }
     }
 
