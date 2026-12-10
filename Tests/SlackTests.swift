@@ -54,6 +54,19 @@ final class SlackWindowTests: XCTestCase {
         XCTAssertNil(SlackWindow.conversation(inLink: "https://acme.slack.com/team/U08UWMK5PE3"))
     }
 
+    func testSideViewLinksGiveTheirConversation() {
+        // Activity's side view: the channel's own message links, one quoting another channel.
+        let links = [
+            "https://acme.slack.com/archives/C0456EFGH12/p1794320876213879",
+            "https://acme.slack.com/archives/C0999ZZZZ99/p1794300000000001",
+            "https://acme.slack.com/archives/C0456EFGH12/p1794314111193889",
+            "https://acme.slack.com/team/U08UWMK5PE3",
+        ]
+        XCTAssertEqual(SlackWindow.conversation(inLinks: links), "C0456EFGH12")
+        XCTAssertNil(SlackWindow.conversation(inLinks: []))
+        XCTAssertNil(SlackWindow.conversation(inLinks: ["https://acme.slack.com/team/U08UWMK5PE3"]))
+    }
+
     func testPagesThatAreNotConversations() {
         XCTAssertNil(SlackWindow.parse(address: "https://app.slack.com/client/T0123ABCD9/activity")?.conversation)
         XCTAssertNil(SlackWindow.parse(address: "https://app.slack.com/client/T0123ABCD9/F0123456789")?.conversation)

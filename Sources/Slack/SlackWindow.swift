@@ -70,6 +70,12 @@ enum SlackWindow {
             if shown.conversationID != nil { shown.title = nil }
         }
         if shown.threadTs == nil, let link { shown.threadTs = threadTs(inLink: link) }
+        // On Activity, a channel or chat picked from the list opens whole in a side view beside
+        // it, whose message links name it. Only its conversation is taken: it is not a thread.
+        if shown.conversationID == nil, let side = sideConversation(in: window) {
+            shown.conversationID = side
+            shown.title = nil
+        }
         // The Threads page lists many threads, each row's ID naming its channel and thread:
         // the one taking up most of the window is the one being read.
         if shown.conversationID == nil, let thread = threadInView(in: window) {
@@ -163,6 +169,49 @@ enum SlackWindow {
             queue.append(contentsOf: (value(element, kAXChildrenAttribute) as? [AXUIElement]) ?? [])
         }
         return nil
+    }
+
+    /// The channel or chat open in the side view beside Activity and the like, from its
+    /// messages' links.
+    private static func sideConversation(in window: AXUIElement) -> String? {
+        var stack: [AXUIElement] = [window]
+        var visited = 0
+        var side: AXUIElement?
+        while let element = stack.popLast(), visited < 6000 {
+            visited += 1
+            let classes = (value(element, "AXDOMClassList") as? [String]) ?? []
+            if classes.contains("p-view_contents--secondary") {
+                side = element
+                break
+            }
+            stack.append(contentsOf: ((value(element, kAXChildrenAttribute) as? [AXUIElement]) ?? []).reversed())
+        }
+        guard let side else { return nil }
+        var links: [String] = []
+        stack = [side]
+        visited = 0
+        while let element = stack.popLast(), visited < 6000 {
+            visited += 1
+            if let url = value(element, "AXURL") {
+                let text = (url as? URL)?.absoluteString ?? (url as? String) ?? "\(url)"
+                if text.contains("/archives/") { links.append(text) }
+            }
+            stack.append(contentsOf: (value(element, kAXChildrenAttribute) as? [AXUIElement]) ?? [])
+        }
+        return conversation(inLinks: links)
+    }
+
+    /// The conversation most of these message links belong to. A message can quote a link to
+    /// another channel, but the messages' own links outnumber those.
+    static func conversation(inLinks links: [String]) -> String? {
+        var counts: [String: Int] = [:]
+        var order: [String] = []
+        for link in links {
+            guard let id = conversation(inLink: link) else { continue }
+            if counts[id] == nil { order.append(id) }
+            counts[id, default: 0] += 1
+        }
+        return order.max { counts[$0]! < counts[$1]! }
     }
 
     /// The channel or chat in a message link like
