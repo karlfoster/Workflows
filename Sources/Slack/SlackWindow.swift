@@ -57,7 +57,8 @@ enum SlackWindow {
         if let text = value(window, kAXTitleAttribute) as? String {
             shown.title = parse(title: text)
         }
-        if let address = pageAddress(in: window), let parsed = parse(address: address) {
+        let address = pageAddress(in: window)
+        if let address, let parsed = parse(address: address) {
             shown.teamID = parsed.team
             shown.conversationID = parsed.conversation
             shown.threadTs = threadTs(inAddress: address)
@@ -72,8 +73,16 @@ enum SlackWindow {
         if shown.threadTs == nil, let link { shown.threadTs = threadTs(inLink: link) }
         // On Activity, a channel or chat picked from the list opens whole in a side view beside
         // it, whose message links name it. Only its conversation is taken: it is not a thread.
-        if shown.conversationID == nil, let side = sideConversation(in: window) {
+        if shown.conversationID == nil, let side = conversation(inView: "p-view_contents--secondary", of: window) {
             shown.conversationID = side
+            shown.title = nil
+        }
+        // On the Direct messages page the address is only `…/client/T…/dms`: the chat picked from
+        // the list fills the main view, and its messages' links name it. A group chat with a name
+        // of its own can't be found from the names in the title.
+        if shown.conversationID == nil, let address, isDirectMessagesPage(address),
+           let chat = conversation(inView: "p-view_contents--primary", of: window) {
+            shown.conversationID = chat
             shown.title = nil
         }
         // The Threads page lists many threads, each row's ID naming its channel and thread:
@@ -171,24 +180,24 @@ enum SlackWindow {
         return nil
     }
 
-    /// The channel or chat open in the side view beside Activity and the like, from its
-    /// messages' links.
-    private static func sideConversation(in window: AXUIElement) -> String? {
+    /// The channel or chat open in one of Slack's views (the side view beside Activity, the main
+    /// view of the Direct messages page), from its messages' links.
+    private static func conversation(inView viewClass: String, of window: AXUIElement) -> String? {
         var stack: [AXUIElement] = [window]
         var visited = 0
-        var side: AXUIElement?
+        var view: AXUIElement?
         while let element = stack.popLast(), visited < 6000 {
             visited += 1
             let classes = (value(element, "AXDOMClassList") as? [String]) ?? []
-            if classes.contains("p-view_contents--secondary") {
-                side = element
+            if classes.contains(viewClass) {
+                view = element
                 break
             }
             stack.append(contentsOf: ((value(element, kAXChildrenAttribute) as? [AXUIElement]) ?? []).reversed())
         }
-        guard let side else { return nil }
+        guard let view else { return nil }
         var links: [String] = []
-        stack = [side]
+        stack = [view]
         visited = 0
         while let element = stack.popLast(), visited < 6000 {
             visited += 1
@@ -333,10 +342,19 @@ enum SlackWindow {
         return (team, conversation)
     }
 
+    /// Whether the address is the Direct messages page, `https://app.slack.com/client/T0123ABCD9/dms`.
+    static func isDirectMessagesPage(_ address: String) -> Bool {
+        guard let url = URL(string: address) else { return false }
+        let parts = url.pathComponents.filter { $0 != "/" }
+        guard let client = parts.firstIndex(of: "client"), client + 2 < parts.count else { return false }
+        return parts[client + 2] == "dms"
+    }
+
     /// "product-launch (Channel) - Acme - Slack" → name, kind and workspace. Slack may put a
-    /// mark for unread messages in front ("* " or "! ").
+    /// mark for unread messages in front ("* " or "! ") and a count of new items before
+    /// "Slack" ("- 1 new item -").
     static func parse(title: String) -> Title? {
-        let pattern = #"^(?:[*!] )?(.+) \(([^()]+)\) - (.+?) - Slack$"#
+        let pattern = #"^(?:[*!] )?(.+) \(([^()]+)\) - (.+?)(?: - [0-9]+ new items?)? - Slack$"#
         guard let regex = try? NSRegularExpression(pattern: pattern),
               let match = regex.firstMatch(in: title, range: NSRange(title.startIndex..., in: title)),
               let name = Range(match.range(at: 1), in: title),

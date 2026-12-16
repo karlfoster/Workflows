@@ -79,6 +79,17 @@ final class SlackWindowTests: XCTestCase {
         XCTAssertEqual(title, SlackWindow.Title(name: "product-launch", kind: "Channel", workspace: "Acme"))
         XCTAssertEqual(SlackWindow.parse(title: "* Ana Silva (DM) - Acme - Slack")?.name, "Ana Silva")
         XCTAssertNil(SlackWindow.parse(title: "Activity - Acme - Slack"))
+        let counted = SlackWindow.parse(title: "Launch crew (DM) - Acme - 1 new item - Slack")
+        XCTAssertEqual(counted, SlackWindow.Title(name: "Launch crew", kind: "DM", workspace: "Acme"))
+        XCTAssertEqual(SlackWindow.parse(title: "Ana Silva (DM) - Acme - 12 new items - Slack")?.workspace, "Acme")
+    }
+
+    func testDirectMessagesPage() {
+        XCTAssertTrue(SlackWindow.isDirectMessagesPage("https://app.slack.com/client/T0123ABCD9/dms"))
+        XCTAssertFalse(SlackWindow.isDirectMessagesPage("https://app.slack.com/client/T0123ABCD9/activity"))
+        XCTAssertFalse(SlackWindow.isDirectMessagesPage("https://app.slack.com/client/T0123ABCD9/D08ABCDEF12"))
+        XCTAssertFalse(SlackWindow.isDirectMessagesPage("https://app.slack.com/client/T0123ABCD9"))
+        XCTAssertFalse(SlackWindow.isDirectMessagesPage("https://example.com/dms"))
     }
 }
 
